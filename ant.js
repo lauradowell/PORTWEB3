@@ -4,8 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const navbarHTML = `
         <div class="navbar">
             <div class="website-name">
-                <a href="${basePath}index.html">LAURA DOWELL BALLESTA</a>
-                <p class="job-title">Creative Technologist</p>
+                <a href="${basePath}index.html">LAURA DOWELL</a>
+                <p class="job-title">Product Design, UX/UI</p>
             </div>
             <ul class="nav-links">
                 <li>
