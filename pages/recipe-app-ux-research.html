@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UX research into technology and recipe app use among adults aged 60 and over, by Laura Dowell Ballesta.">
+  <meta name="author" content="Laura Dowell Ballesta">
+  <title>Recipe Apps for Older Adults — UX Research | Laura Dowell Ballesta</title>
+
+  <!-- This page is self-contained. The header and footer can be replaced with
+       your portfolio's shared template. No fonts, scripts or assets need downloading. -->
+  <style>
+    :root {
+      color-scheme: light;
+      --rc-ink: #172328;
+      --rc-muted: #536268;
+      --rc-rule: #dce3e5;
+      --rc-blue: #06365a;
+      --rc-accent: #557ad9;
+      --rc-wash: #f3f6f8;
+      --rc-note-blue: #e2e9ff;
+      --rc-note-yellow: #fff0b8;
+      --rc-note-green: #dceec9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: white; color: var(--rc-ink); font: 16px/1.65 Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--rc-accent); outline-offset: 5px; }
+    .site-masthead { max-width: 1200px; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:28px 40px 26px; margin:0 auto; border-bottom:1px solid var(--rc-rule); }
+    .site-masthead .wordmark { display:block; text-decoration:none; }
+    .site-masthead .wordmark strong { display:block; font-size:13px; letter-spacing:.12em; line-height:1.3; }
+    .site-masthead .wordmark span { display:block; font-size:12px; color:var(--rc-muted); margin-top:4px; }
+    .site-masthead .portfolio-link { font-size:12px; letter-spacing:.12em; font-weight:700; white-space:nowrap; text-decoration:none; }
+    .site-masthead .portfolio-link:hover { color:var(--rc-accent); }
+    .recipe-case { max-width:1120px; margin:0 auto; padding:48px 40px 80px; }
+    .recipe-case h1,.recipe-case h2,.recipe-case h3,.recipe-case p,.recipe-case figure { margin:0; }
+    .recipe-case h1,.recipe-case h2,.recipe-case h3 { line-height:1.12; letter-spacing:-.035em; }
+    .recipe-case h1 { font-size:clamp(2.75rem,6vw,4.85rem); font-weight:700; }
+    .recipe-case h2 { font-size:clamp(1.9rem,3.8vw,2.85rem); margin-bottom:20px; }
+    .recipe-case h3 { font-size:1.15rem; margin-bottom:9px; }
+    .recipe-case p,.recipe-case li { color:var(--rc-muted); }
+    .recipe-case p+p { margin-top:15px; }
+    .recipe-case .back { display:inline-flex; gap:10px; align-items:center; color:var(--rc-muted); font-size:13px; text-decoration:none; margin-bottom:34px; }
+    .recipe-case .back:hover { color:var(--rc-accent); }
+    .recipe-case .back span { font-size:20px; line-height:1; }
+
+    .recipe-case .hero { display:grid; grid-template-columns:1.09fr .91fr; gap:42px; align-items:stretch; margin-bottom:56px; }
+    .recipe-case .hero-intro { align-self:center; }
+    .recipe-case .meta { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--rc-muted); margin-bottom:20px; }
+    .recipe-case .meta span:first-child { color:var(--rc-blue); }
+    .recipe-case .subtitle { margin-top:23px; font-size:clamp(1.04rem,2vw,1.25rem); line-height:1.6; max-width:570px; }
+    .recipe-case .context { margin-top:18px; font-size:14px; }
+    .recipe-case .hero-visual { display:flex; flex-direction:column; justify-content:space-between; background:var(--rc-blue); color:white; padding:29px 28px; gap:25px; min-height:350px; border-radius:6px; }
+    .recipe-case .hero-visual .mini-title { color:#d0def9; font-size:12px; font-weight:600; line-height:1.4; }
+    .recipe-case .hero-visual h3 { font-size:clamp(1.25rem,2.8vw,1.8rem); color:white; margin-top:9px; }
+    .recipe-case .hero-notes { display:grid; gap:8px; }
+    .recipe-case .hero-note { border:1px solid rgba(255,255,255,.22); border-radius:4px; display:grid; grid-template-columns:104px 1fr; align-items:center; gap:12px; padding:12px 13px; }
+    .recipe-case .hero-note span { font-size:11px; font-weight:600; color:#c6d8fa; line-height:1.3; }
+    .recipe-case .hero-note strong { font-size:.92rem; line-height:1.4; font-weight:500; color:white; }
+    .recipe-case .hero-visual figcaption { font-size:11px; line-height:1.5; color:#c6d8fa; }
+
+    .recipe-case .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--rc-rule); border-bottom:1px solid var(--rc-rule); margin:0 0 72px; }
+    .recipe-case .stat { padding:24px 26px; }
+    .recipe-case .stat:first-child { padding-left:0; }
+    .recipe-case .stat+.stat { border-left:1px solid var(--rc-rule); }
+    .recipe-case .stat strong { display:block; font-size:2.1rem; line-height:1; letter-spacing:-.05em; }
+    .recipe-case .stat span { display:block; font-size:13px; color:var(--rc-muted); margin-top:8px; }
+    .recipe-case .section { margin-bottom:72px; }
+    .recipe-case .section:last-child { margin-bottom:0; }
+    .recipe-case .section-intro { max-width:790px; font-size:1.035rem; }
+    .recipe-case .two-col { display:grid; grid-template-columns:1fr 1fr; gap:45px; }
+    .recipe-case .methods { margin-top:26px; border-top:1px solid var(--rc-rule); display:grid; grid-template-columns:1fr 1fr; column-gap:30px; }
+    .recipe-case .method { padding:20px 0; border-bottom:1px solid var(--rc-rule); }
+    .recipe-case .method h3 { font-size:1.05rem; margin-bottom:6px; }
+    .recipe-case .method p { font-size:.95rem; line-height:1.55; }
+
+    .recipe-case .research-board { background:var(--rc-wash); border:1px solid var(--rc-rule); border-radius:6px; padding:24px; margin-top:26px; }
+    .recipe-case .board-heading { display:flex; justify-content:space-between; gap:12px; align-items:baseline; margin-bottom:21px; flex-wrap:wrap; }
+    .recipe-case .board-heading h3 { margin:0; font-size:1.15rem; }
+    .recipe-case .board-heading span { color:var(--rc-muted); font-size:12px; }
+    .recipe-case .affinity-header, .recipe-case .affinity-row { display:grid; grid-template-columns:148px repeat(3,minmax(0,1fr)); gap:12px; }
+    .recipe-case .affinity-header { margin-bottom:10px; align-items:end; }
+    .recipe-case .affinity-header div { color:var(--rc-muted); font-size:12px; font-weight:700; line-height:1.4; }
+    .recipe-case .affinity-row { padding:12px 0; border-top:1px solid var(--rc-rule); align-items:stretch; }
+    .recipe-case .theme-name { color:var(--rc-ink); font-size:.92rem; line-height:1.35; font-weight:700; padding:12px 2px 8px 0; }
+    .recipe-case .note { border-radius:3px; padding:12px 13px; font-size:.84rem; line-height:1.5; color:#263230; }
+    .recipe-case .note.snippet { background:var(--rc-note-blue); }
+    .recipe-case .note.result { background:var(--rc-note-yellow); }
+    .recipe-case .note.implication { background:var(--rc-note-green); }
+    .recipe-case .note .mobile-label { display:none; font-size:11px; font-weight:700; margin-bottom:5px; color:#394644; }
+    .recipe-case .research-board figcaption { color:var(--rc-muted); font-size:12px; margin-top:18px; line-height:1.5; }
+
+    .recipe-case .findings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:25px; }
+    .recipe-case .finding { padding:24px 25px; background:var(--rc-wash); border:1px solid var(--rc-rule); border-radius:5px; }
+    .recipe-case .finding p { font-size:.95rem; line-height:1.6; }
+    .recipe-case .finding:last-child:nth-child(odd) { grid-column:1 / -1; }
+    .recipe-case .quotes { margin-top:24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .recipe-case blockquote { margin:0; padding:10px 0 10px 21px; border-left:3px solid var(--rc-accent); }
+    .recipe-case blockquote p { color:var(--rc-ink); font-size:1.12rem; line-height:1.45; letter-spacing:-.018em; }
+    .recipe-case blockquote cite { display:block; color:var(--rc-muted); font-size:12px; font-style:normal; margin-top:9px; }
+
+    .recipe-case .solutions { margin-top:26px; border-top:1px solid var(--rc-rule); }
+    .recipe-case .solution { display:grid; grid-template-columns:minmax(195px,.85fr) minmax(280px,1.4fr); gap:32px; padding:19px 0; border-bottom:1px solid var(--rc-rule); }
+    .recipe-case .solution h3 { font-size:1.04rem; margin:3px 0 0; }
+    .recipe-case .solution p { font-size:.94rem; line-height:1.6; }
+    .recipe-case .next-panel { margin-top:26px; background:var(--rc-blue); border-radius:5px; padding:29px 31px; color:white; }
+    .recipe-case .next-panel h3 { color:white; font-size:1.48rem; line-height:1.3; }
+    .recipe-case .next-panel p { color:#e2ebf7; }
+    .recipe-case .next-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px; border-top:1px solid rgba(255,255,255,.24); padding-top:22px; }
+    .recipe-case .next-stats strong { display:block; font-size:1.6rem; letter-spacing:-.04em; line-height:1; color:white; }
+    .recipe-case .next-stats span { display:block; margin-top:7px; font-size:12px; line-height:1.4; color:#c6d8fa; }
+    .recipe-case .timeline { margin:25px 0 0; padding:0; list-style:none; border-top:1px solid var(--rc-rule); }
+    .recipe-case .timeline li { display:grid; grid-template-columns:96px minmax(150px,.72fr) minmax(220px,1.3fr); gap:21px; padding:17px 0; border-bottom:1px solid var(--rc-rule); line-height:1.55; }
+    .recipe-case .timeline .week { color:var(--rc-blue); font-size:12px; font-weight:700; padding-top:3px; }
+    .recipe-case .timeline strong { color:var(--rc-ink); font-size:.98rem; }
+    .recipe-case .timeline span:last-child { font-size:.93rem; }
+    .recipe-case .next-methods { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:26px; }
+    .recipe-case .next-methods h3 { font-size:1.05rem; }
+    .recipe-case .next-methods ul { padding-left:19px; margin:9px 0 0; }
+    .recipe-case .next-methods li { font-size:.94rem; margin-bottom:5px; }
+    .recipe-case .conclusion { background:var(--rc-wash); border:1px solid var(--rc-rule); border-radius:5px; padding:30px 34px; }
+    .recipe-case .conclusion h2 { font-size:2rem; margin-bottom:14px; }
+    .recipe-case .conclusion p { max-width:850px; }
+    .recipe-case .conclusion .limitation { font-size:.89rem; border-top:1px solid var(--rc-rule); padding-top:17px; margin-top:20px; }
+
+    .site-footer { max-width:1120px; margin:0 auto; border-top:1px solid var(--rc-rule); padding:25px 40px 38px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; color:var(--rc-muted); font-size:12px; }
+    .site-footer a { text-decoration:none; }
+    .site-footer a:hover { text-decoration:underline; }
+
+    @media(max-width:800px) {
+      .site-masthead { padding:24px; }
+      .recipe-case { padding:30px 24px 55px; }
+      .recipe-case .hero { grid-template-columns:1fr; gap:25px; margin-bottom:40px; }
+      .recipe-case .hero-visual { min-height:300px; }
+      .recipe-case .stats,.recipe-case .section { margin-bottom:50px; }
+      .recipe-case .two-col { grid-template-columns:1fr; gap:17px; }
+      .recipe-case .affinity-header,.recipe-case .affinity-row { grid-template-columns:112px repeat(3,minmax(0,1fr)); gap:8px; }
+      .recipe-case .research-board { padding:17px; }
+      .recipe-case .note { font-size:.79rem; padding:10px; }
+      .recipe-case .theme-name { font-size:.85rem; }
+      .site-footer { padding:24px; }
+    }
+    @media(max-width:600px) {
+      .site-masthead { padding:18px; gap:12px; }
+      .site-masthead .wordmark strong { font-size:11px; letter-spacing:.07em; }
+      .site-masthead .wordmark span { font-size:11px; }
+      .site-masthead .portfolio-link { font-size:10px; }
+      .recipe-case { padding:24px 18px 45px; }
+      .recipe-case .back { margin-bottom:23px; }
+      .recipe-case .meta { font-size:10px; gap:6px 12px; margin-bottom:14px; }
+      .recipe-case .hero-visual { min-height:0; padding:24px; gap:19px; }
+      .recipe-case .hero-note { grid-template-columns:91px 1fr; padding:11px; gap:9px; }
+      .recipe-case .subtitle { margin-top:17px; }
+      .recipe-case .stat { padding:18px 10px; }
+      .recipe-case .stat strong { font-size:1.55rem; }
+      .recipe-case .stat span { font-size:11px; line-height:1.4; }
+      .recipe-case .methods,.recipe-case .findings,.recipe-case .quotes,.recipe-case .next-methods { grid-template-columns:1fr; }
+      .recipe-case .research-board { padding:16px; }
+      .recipe-case .affinity-header { display:none; }
+      .recipe-case .affinity-row { grid-template-columns:1fr; gap:8px; padding:11px 0 17px; }
+      .recipe-case .note .mobile-label { display:block; }
+      .recipe-case .note { padding:12px; font-size:.9rem; }
+      .recipe-case .theme-name { padding:6px 0 2px; font-size:.97rem; }
+      .recipe-case .finding { padding:20px; }
+      .recipe-case .finding:last-child:nth-child(odd) { grid-column:auto; }
+      .recipe-case .solution,.recipe-case .timeline li { grid-template-columns:1fr; gap:8px; }
+      .recipe-case .timeline li { padding:15px 0; }
+      .recipe-case .next-panel,.recipe-case .conclusion { padding:24px 20px; }
+      .recipe-case .next-stats { gap:10px; }
+      .recipe-case .next-stats strong { font-size:1.22rem; }
+      .recipe-case .next-stats span { font-size:11px; }
+      .site-footer { padding:20px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-masthead">
+    <a class="wordmark" href="https://lauradowellballesta.com/">
+      <strong>LAURA DOWELL BALLESTA</strong>
+      <span>Creative Technologist</span>
+    </a>
+    <nav aria-label="Main navigation"><a class="portfolio-link" href="https://lauradowellballesta.com/">PORTFOLIO</a></nav>
+  </header>
+
+  <!-- Copy the main article into an existing portfolio project template if desired. -->
+  <main class="recipe-case">
+    <a class="back" href="https://lauradowellballesta.com/"><span aria-hidden="true">←</span> Back to portfolio</a>
+
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-intro">
+        <div class="meta"><span>UX research</span><span>User requirements</span><span>2025</span></div>
+        <h1 id="project-title">Recipe Apps for Older Adults</h1>
+        <p class="subtitle">Understanding how adults over 60 use technology, find recipes and cook, to inform a more accessible and inclusive recipe app.</p>
+        <p class="context">Academic research project · Master's in UX/UI Design</p>
+      </div>
+      <figure class="hero-visual" aria-labelledby="hero-insight">
+        <div>
+          <span class="mini-title">From user interviews to design requirements</span>
+          <h3 id="hero-insight">Designing for autonomy, not dependence.</h3>
+        </div>
+        <div class="hero-notes">
+          <div class="hero-note"><span>Participant snippet</span><strong>“I don't feel comfortable using technology; I prefer to ask my family.”</strong></div>
+          <div class="hero-note"><span>Research finding</span><strong>Confidence with technology varies; complex interactions can cause frustration.</strong></div>
+          <div class="hero-note"><span>Design implication</span><strong>Prioritise simple, visually intuitive navigation that supports independent use.</strong></div>
+        </div>
+        <figcaption>Example from the original affinity mapping exercise. Participant feedback is anonymised and translated from Spanish.</figcaption>
+      </figure>
+    </section>
+
+    <div class="stats" aria-label="Research overview">
+      <div class="stat"><strong>5</strong><span>Interview participants</span></div>
+      <div class="stat"><strong>64–74</strong><span>Participant age range</span></div>
+      <div class="stat"><strong>25–30</strong><span>Minutes per interview</span></div>
+    </div>
+
+    <section class="section" aria-labelledby="overview">
+      <h2 id="overview">Project overview</h2>
+      <div class="two-col">
+        <p>As part of my Master's in UX/UI Design, I conducted a research project exploring the relationship between older adults, technology and digital recipe platforms. The objective was to understand how their cooking habits, previous experience with technology and personal motivations could inform the design of a recipe application.</p>
+        <p>Rather than assuming that all older adults have the same needs or level of digital confidence, I focused on understanding their individual experiences, identifying barriers and uncovering opportunities to support autonomy, accessibility and meaningful everyday use.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="methodology">
+      <h2 id="methodology">Research methodology</h2>
+      <p class="section-intro">I conducted five semi-structured interviews over video calls on 11–12 December. Participants were aged between 64 and 74 and had varied levels of technological experience, educational backgrounds and cooking habits.</p>
+
+      <div class="methods">
+        <article class="method">
+          <h3>Semi-structured interviews</h3>
+          <p>Designed an interview guide covering general technology use, app downloads, cooking habits, online recipes and expectations of recipe apps.</p>
+        </article>
+        <article class="method">
+          <h3>Transcription</h3>
+          <p>Used Otter.ai to assist with transcribing the 25–30-minute interviews.</p>
+        </article>
+        <article class="method">
+          <h3>Desk research &amp; benchmarking</h3>
+          <p>Complemented the interviews with secondary research and benchmarking to contextualise the research problem.</p>
+        </article>
+        <article class="method">
+          <h3>Affinity mapping</h3>
+          <p>Organised interview excerpts into thematic groups, synthesised patterns and translated findings into potential design implications.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="synthesis">
+      <h2 id="synthesis">Affinity mapping &amp; synthesis</h2>
+      <p class="section-intro">I organised qualitative data into five themes. For each theme, I moved from interview excerpts to research findings and then to design implications, helping connect the participants' experiences to potential product requirements.</p>
+
+      <figure class="research-board" aria-labelledby="board-title" aria-describedby="board-caption">
+        <div class="board-heading">
+          <h3 id="board-title">Affinity diagram</h3>
+          <span>Selected examples from the research synthesis</span>
+        </div>
+        <div class="affinity-header" aria-hidden="true">
+          <div>Theme</div>
+          <div>1. Interview snippets</div>
+          <div>2. Findings</div>
+          <div>3. Design implications</div>
+        </div>
+        <div class="affinity-row">
+          <div class="theme-name">Relationship with technology</div>
+          <div class="note snippet"><span class="mobile-label">Interview snippet</span>“I don't feel comfortable using technology; I prefer to ask my family.”</div>
+          <div class="note result"><span class="mobile-label">Finding</span>Digital confidence varies. Difficulty finding information and navigating complex apps may frustrate users.</div>
+          <div class="note implication"><span class="mobile-label">Design implication</span>Provide an accessible, simple interface that supports autonomous use.</div>
+        </div>
+        <div class="affinity-row">
+          <div class="theme-name">App downloads and use</div>
+          <div class="note snippet"><span class="mobile-label">Interview snippet</span>“I download useful apps, but it bothers me when they're not well made.”</div>
+          <div class="note result"><span class="mobile-label">Finding</span>Participants tended to favour familiar apps with a clear everyday purpose; new downloads were infrequent.</div>
+          <div class="note implication"><span class="mobile-label">Design implication</span>Demonstrate concrete value and make the app intuitive from the first use.</div>
+        </div>
+        <div class="affinity-row">
+          <div class="theme-name">Cooking habits</div>
+          <div class="note snippet"><span class="mobile-label">Interview snippet</span>“I cook almost every day, but I get bored and freeze the food so I don't have to cook.”</div>
+          <div class="note result"><span class="mobile-label">Finding</span>Cooking is often routine. Some cook in batches, and traditional recipes remain important.</div>
+          <div class="note implication"><span class="mobile-label">Design implication</span>Include traditional recipes and options suited to batch cooking or freezing.</div>
+        </div>
+        <div class="affinity-row">
+          <div class="theme-name">Online recipes</div>
+          <div class="note snippet"><span class="mobile-label">Interview snippet</span>“I love looking for recipes on Facebook and asking questions.”</div>
+          <div class="note result"><span class="mobile-label">Finding</span>Online recipes can support exploration, but lengthy or unclear instructions and imprecise quantities create friction.</div>
+          <div class="note implication"><span class="mobile-label">Design implication</span>Provide clear, visual recipes with precise instructions and a balance of tradition and exploration.</div>
+        </div>
+        <div class="affinity-row">
+          <div class="theme-name">Recipe app expectations</div>
+          <div class="note snippet"><span class="mobile-label">Interview snippet</span>“I need an app where I can search for recipes by ingredients.”</div>
+          <div class="note result"><span class="mobile-label">Finding</span>Participants valued practical search options, visual clarity and ways to save recipes for later.</div>
+          <div class="note implication"><span class="mobile-label">Design implication</span>Consider ingredient-based search, high-quality images and an easy-to-use saved recipes feature.</div>
+        </div>
+        <figcaption id="board-caption">Translated, anonymised selection of the original affinity diagram. The excerpts illustrate individual perspectives; the findings summarise patterns within this small interview sample.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="findings">
+      <h2 id="findings">Key findings</h2>
+      <p class="section-intro">The interviews revealed that a recipe app must address both practical and emotional aspects of technology use and cooking.</p>
+      <div class="findings">
+        <article class="finding">
+          <h3>Digital confidence varies</h3>
+          <p>Participants' relationships with technology were shaped by previous experience and personal confidence. Complex interfaces or difficulty finding information could lead to frustration.</p>
+        </article>
+        <article class="finding">
+          <h3>Utility matters</h3>
+          <p>Participants generally preferred useful, familiar apps over exploring new ones. They were more motivated by concrete everyday benefits than by novelty alone.</p>
+        </article>
+        <article class="finding">
+          <h3>Tradition and time influence cooking</h3>
+          <p>Traditional and family recipes often formed the basis of everyday meals. Simplicity and time were important, although some participants enjoyed exploring new ingredients and dishes.</p>
+        </article>
+        <article class="finding">
+          <h3>Existing digital habits are important</h3>
+          <p>Some participants already used Facebook to discover recipes or ask questions. Familiar channels and clear visual content were potential opportunities for a recipe app.</p>
+        </article>
+        <article class="finding">
+          <h3>Autonomy and personalisation</h3>
+          <p>Intuitive navigation, the ability to save recipes and practical search or filtering options could help users feel more independent and better accommodate their individual preferences.</p>
+        </article>
+      </div>
+      <div class="quotes">
+        <blockquote>
+          <p>“I can't stand complicated or poorly explained recipes.”</p>
+          <cite>Participant feedback · translated from Spanish</cite>
+        </blockquote>
+        <blockquote>
+          <p>“A simple app with attractive photos would be interesting.”</p>
+          <cite>Participant feedback · translated from Spanish</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="solution-space">
+      <h2 id="solution-space">Design opportunities</h2>
+      <p class="section-intro">From the research, I identified six areas to explore within the solution space. These are proposed design requirements, not features of an implemented product.</p>
+      <div class="solutions">
+        <article class="solution">
+          <h3>Accessible and intuitive navigation</h3>
+          <p>Reduce information overload, use recognisable visual cues and keep screen layouts simple and consistent.</p>
+        </article>
+        <article class="solution">
+          <h3>Saving and organising recipes</h3>
+          <p>Enable users to save, categorise and revisit favourite or personal recipes, including traditional family dishes.</p>
+        </article>
+        <article class="solution">
+          <h3>Tradition and exploration</h3>
+          <p>Give traditional recipes a central place, with opportunities to discover variations and new dishes at the user's own pace.</p>
+        </article>
+        <article class="solution">
+          <h3>Individual needs and preferences</h3>
+          <p>Explore ingredient-based search and options to adapt recipes to dietary preferences or other individual requirements.</p>
+        </article>
+        <article class="solution">
+          <h3>Clear, high-quality visual content</h3>
+          <p>Use clear photos, precise quantities and easy-to-follow preparation steps to support users while cooking.</p>
+        </article>
+        <article class="solution">
+          <h3>Compatibility with familiar tools</h3>
+          <p>Consider how recipes could be shared through tools participants already recognise, such as Facebook and WhatsApp.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-study">
+      <h2 id="next-study">Proposed follow-up research</h2>
+      <p class="section-intro">The initial interviews helped identify potential needs, but did not reveal how participants interact with a recipe app while actually cooking. I proposed contextual observation, followed by in-depth interviews, to explore this real-world context before moving into advanced prototyping.</p>
+
+      <div class="next-panel">
+        <h3>Contextual observation and follow-up interviews</h3>
+        <p>Observe participants in their own kitchens as they find and follow an online or in-app recipe, using a familiar or suggested application. Ask open-ended questions to clarify observations without relying solely on self-reported experience.</p>
+        <div class="next-stats">
+          <div><strong>10–12</strong><span>Proposed participants aged 60+</span></div>
+          <div><strong>90–120</strong><span>Minutes per observation</span></div>
+          <div><strong>4 weeks</strong><span>Proposed research timeline</span></div>
+        </div>
+      </div>
+
+      <ol class="timeline" aria-label="Proposed four-week research timeline">
+        <li><span class="week">Week 1</span><strong>Recruitment</strong><span>Identify and recruit older adults who use or have tried to use online recipes or recipe apps.</span></li>
+        <li><span class="week">Week 2</span><strong>Contextual observation</strong><span>Conduct sessions in participants' kitchens, allowing approximately two hours per session.</span></li>
+        <li><span class="week">Week 3</span><strong>Follow-up interviews</strong><span>Explore participants' motivations, perceived barriers and thoughts about the observed interactions.</span></li>
+        <li><span class="week">Week 4</span><strong>Analysis and synthesis</strong><span>Identify recurring patterns and transform emerging insights into design requirements.</span></li>
+      </ol>
+
+      <div class="next-methods">
+        <article>
+          <h3>What contextual observation would capture</h3>
+          <ul>
+            <li>Interaction patterns and time spent on tasks.</li>
+            <li>Technology-related and physical barriers.</li>
+            <li>How phones are positioned and handled in the kitchen.</li>
+            <li>Expressions of frustration and satisfaction.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>What follow-up interviews would explore</h3>
+          <ul>
+            <li>Perceived barriers and motivation.</li>
+            <li>Tradition, cultural habits and recipe sharing.</li>
+            <li>Emotional factors and the role of autonomy.</li>
+            <li>Suggestions for design improvements from users themselves.</li>
+          </ul>
+        </article>
+      </div>
+      <p style="margin-top:22px; font-size:.92rem;">I also identified deeper interviews, participatory workshops and experience mapping as potential complementary methods for subsequent stages.</p>
+    </section>
+
+    <section class="section conclusion" aria-labelledby="conclusion">
+      <h2 id="conclusion">Conclusion</h2>
+      <p>This research allowed me to apply qualitative UX research methods to an inclusive design problem, from interviews and affinity mapping through to user requirements and the formulation of a follow-up research plan. It reinforced the importance of understanding users' real environments, existing behaviours and values before defining a digital solution.</p>
+      <p>The next step would be to validate the emerging insights through contextual research and translate them into requirements for prototypes that could be tested with the intended users.</p>
+      <p class="limitation"><strong>Research limitations:</strong> The initial study involved five participants and was conducted remotely. Participants may have been more open to technology than other older adults, and geographic diversity was limited. There was no direct observation of recipe app use in the kitchen. These exploratory findings should not be generalised to all older adults. The follow-up study and product concepts were proposed, not implemented or evaluated.</p>
+    </section>
+
+    <!-- The source deck is an academic research artefact. If linking to it publicly,
+         remove participant names, identifiable interview material and any images
+         without appropriate publication permission. -->
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 Laura Dowell Ballesta.</span>
+    <a href="https://lauradowellballesta.com/">Portfolio</a>
+  </footer>
+</body>
+</html>
