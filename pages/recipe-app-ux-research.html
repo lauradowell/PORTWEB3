@@ -3,17 +3,15 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BTP</title>
   <link rel="stylesheet" href="../style.css"> <!-- Link to external CSS -->
   <script src="../ant.js" defer></script>
   <link rel="icon" href="../ldb.png" type="image/x-icon">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300..900&display=swap" rel="stylesheet">
   <title>Recipe Apps for Older Adults — UX Research | Laura Dowell Ballesta</title>
 
-  <!-- This page is self-contained. The header and footer can be replaced with
-       your portfolio's shared template. No fonts, scripts or assets need downloading. -->
+  <!-- Keep the portfolio’s shared navigation; page styles are scoped to the case study. -->
   <style>
-    :root {
+    .recipe-case, .site-footer {
       color-scheme: light;
       --rc-ink: #172328;
       --rc-muted: #536268;
@@ -25,16 +23,16 @@
       --rc-note-yellow: #fff0b8;
       --rc-note-green: #dceec9;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: white; color: var(--rc-ink); font: 16px/1.65 Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--rc-accent); outline-offset: 5px; }
-    .site-masthead { max-width: 1200px; display:flex; justify-content:space-between; align-items:center; gap:24px; padding:28px 40px 26px; margin:0 auto; border-bottom:1px solid var(--rc-rule); }
-    .site-masthead .wordmark { display:block; text-decoration:none; }
-    .site-masthead .wordmark strong { display:block; font-size:13px; letter-spacing:.12em; line-height:1.3; }
-    .site-masthead .wordmark span { display:block; font-size:12px; color:var(--rc-muted); margin-top:4px; }
-    .site-masthead .portfolio-link { font-size:12px; letter-spacing:.12em; font-weight:700; white-space:nowrap; text-decoration:none; }
-    .site-masthead .portfolio-link:hover { color:var(--rc-accent); }
+    .recipe-case, .recipe-case *, .site-footer, .site-footer * { box-sizing: border-box; }
+    .recipe-case, .site-footer { background: white; color: var(--rc-ink); font: 16px/1.65 Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+    .recipe-case a, .site-footer a { color: inherit; }
+    .recipe-case a:focus-visible, .site-footer a:focus-visible { outline: 3px solid var(--rc-accent); outline-offset: 5px; }
+
+
+
+
+
+
     .recipe-case { max-width:1120px; margin:0 auto; padding:48px 40px 80px; }
     .recipe-case h1,.recipe-case h2,.recipe-case h3,.recipe-case p,.recipe-case figure { margin:0; }
     .recipe-case h1,.recipe-case h2,.recipe-case h3 { line-height:1.12; letter-spacing:-.035em; }
@@ -131,7 +129,7 @@
     .site-footer a:hover { text-decoration:underline; }
 
     @media(max-width:800px) {
-      .site-masthead { padding:24px; }
+
       .recipe-case { padding:30px 24px 55px; }
       .recipe-case .hero { grid-template-columns:1fr; gap:25px; margin-bottom:40px; }
       .recipe-case .hero-visual { min-height:300px; }
@@ -144,10 +142,10 @@
       .site-footer { padding:24px; }
     }
     @media(max-width:600px) {
-      .site-masthead { padding:18px; gap:12px; }
-      .site-masthead .wordmark strong { font-size:11px; letter-spacing:.07em; }
-      .site-masthead .wordmark span { font-size:11px; }
-      .site-masthead .portfolio-link { font-size:10px; }
+
+
+
+
       .recipe-case { padding:24px 18px 45px; }
       .recipe-case .back { margin-bottom:23px; }
       .recipe-case .meta { font-size:10px; gap:6px 12px; margin-bottom:14px; }
@@ -178,15 +176,10 @@
 </head>
 
 <body>
-  <header class="site-masthead">
-    <a class="wordmark" href="https://lauradowellballesta.com/">
-      <strong>LAURA DOWELL BALLESTA</strong>
-      <span>Creative Technologist</span>
-    </a>
-    <nav aria-label="Main navigation"><a class="portfolio-link" href="https://lauradowellballesta.com/">PORTFOLIO</a></nav>
+  <header>
+    <nav id="primarynav"></nav> <!-- Navbar will be dynamically injected here -->
   </header>
 
-  <!-- Copy the main article into an existing portfolio project template if desired. -->
   <main class="recipe-case">
     <a class="back" href="https://lauradowellballesta.com/"><span aria-hidden="true">←</span> Back to portfolio</a>
 
