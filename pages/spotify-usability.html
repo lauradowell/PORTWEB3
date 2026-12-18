@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A mixed-methods usability evaluation of Spotify Free, conducted by Laura Dowell Ballesta as part of her Master's in UX/UI Design.">
+  <meta name="author" content="Laura Dowell Ballesta">
+  <title>Spotify — Usability Evaluation | Laura Dowell Ballesta</title>
+
+  <!-- Self-contained styles. Replace the masthead with your existing portfolio
+       navigation if desired. All project styles are scoped to .spotify-case. -->
+  <style>
+    :root {
+      color-scheme: light;
+      --sc-paper: #fff;
+      --sc-ink: #18211d;
+      --sc-muted: #5b665f;
+      --sc-rule: #dce4dd;
+      --sc-wash: #f5f8f5;
+      --sc-dark: #102a20;
+      --sc-green: #137745;
+      --sc-bright: #78e49b;
+      --sc-red: #9d4035;
+      --sc-amber: #8e621b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--sc-paper);
+      color: var(--sc-ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #137745; outline-offset: 5px; }
+    .site-masthead {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 40px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--sc-rule);
+    }
+    .site-masthead .wordmark { text-decoration: none; display: block; }
+    .site-masthead .wordmark strong { display:block; font-size: 13px; letter-spacing: .12em; font-weight: 700; line-height: 1.3; }
+    .site-masthead .wordmark span { display:block; color: var(--sc-muted); font-size: 12px; margin-top: 4px; }
+    .site-masthead .portfolio-link { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-decoration: none; white-space: nowrap; }
+    .site-masthead .portfolio-link:hover { color: var(--sc-green); }
+    .spotify-case {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+    .spotify-case h1, .spotify-case h2, .spotify-case h3, .spotify-case p, .spotify-case figure { margin: 0; }
+    .spotify-case h1, .spotify-case h2, .spotify-case h3 { line-height: 1.12; letter-spacing: -.035em; }
+    .spotify-case h1 { font-size: clamp(2.8rem, 7vw, 5.7rem); font-weight: 700; }
+    .spotify-case h2 { font-size: clamp(1.9rem, 3.8vw, 2.85rem); font-weight: 700; margin-bottom: 20px; }
+    .spotify-case h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .spotify-case p + p { margin-top: 15px; }
+    .spotify-case p, .spotify-case li { color: var(--sc-muted); }
+    .spotify-case .back { display:inline-flex; align-items:center; gap:10px; font-size: 13px; color: var(--sc-muted); text-decoration: none; margin-bottom: 36px; }
+    .spotify-case .back:hover { color: var(--sc-green); }
+    .spotify-case .back span { font-size: 20px; line-height: 1; }
+
+    .spotify-case .hero {
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: stretch;
+      gap: 46px;
+      margin-bottom: 65px;
+    }
+    .spotify-case .hero-intro { align-self: center; }
+    .spotify-case .meta {
+      display:flex;
+      gap: 8px 18px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--sc-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .075em;
+      margin-bottom: 20px;
+    }
+    .spotify-case .meta span:first-child { color: var(--sc-green); }
+    .spotify-case .hero .subtitle { font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.6; margin-top: 23px; max-width: 560px; }
+    .spotify-case .hero .context { font-size: 14px; margin-top: 18px; color: var(--sc-muted); }
+    .spotify-case .hero-visual {
+      background: var(--sc-dark);
+      color: #fff;
+      border-radius: 6px;
+      padding: 34px;
+      min-height: 342px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 28px;
+    }
+    .spotify-case .hero-visual .visual-label { color: #b0d3bb; font-size: 13px; line-height: 1.4; }
+    .spotify-case .hero-visual .stat-big { display:flex; flex-wrap:wrap; align-items:baseline; gap: 6px 12px; margin-top: 11px; }
+    .spotify-case .hero-visual .stat-big strong { color: var(--sc-bright); font-size: clamp(4rem, 8vw, 6.6rem); font-weight: 700; line-height: .95; letter-spacing: -.075em; }
+    .spotify-case .hero-visual .stat-big span { color:#d7ebdc; font-size: 1.02rem; font-weight: 600; }
+    .spotify-case .hero-visual .visual-explanation { color:white; font-size: 1.07rem; line-height: 1.5; }
+    .spotify-case .dots { display:grid; grid-template-columns: repeat(8, 1fr); gap: 8px; width:100%; }
+    .spotify-case .dots span { height: 20px; border-radius: 3px; background: #355344; }
+    .spotify-case .dots .success { background: var(--sc-bright); }
+    .spotify-case .visual-note { color:#b0d3bb; font-size: 12px; line-height: 1.4; }
+
+    .spotify-case .stats {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap: 0;
+      border-top:1px solid var(--sc-rule);
+      border-bottom:1px solid var(--sc-rule);
+      margin-bottom:76px;
+    }
+    .spotify-case .stat { padding: 24px 26px; }
+    .spotify-case .stat:first-child { padding-left:0; }
+    .spotify-case .stat + .stat { border-left:1px solid var(--sc-rule); }
+    .spotify-case .stat strong { display:block; color:var(--sc-ink); font-size: 2.1rem; line-height: 1; letter-spacing: -.05em; }
+    .spotify-case .stat span { display:block; font-size:13px; color:var(--sc-muted); margin-top:7px; }
+
+    .spotify-case .section { margin: 0 0 74px; }
+    .spotify-case .section:last-child { margin-bottom: 0; }
+    .spotify-case .section-intro { max-width:770px; font-size: 1.035rem; }
+    .spotify-case .two-col { display:grid; grid-template-columns:1fr 1fr; gap: 48px; }
+    .spotify-case .methods {
+      margin-top: 28px;
+      border-top:1px solid var(--sc-rule);
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 30px;
+    }
+    .spotify-case .method {
+      padding: 20px 0;
+      border-bottom:1px solid var(--sc-rule);
+    }
+    .spotify-case .method h3 { font-size:1.05rem; margin-bottom:6px; }
+    .spotify-case .method p { font-size: .94rem; line-height: 1.55; }
+
+    .spotify-case .study-chart {
+      border:1px solid var(--sc-rule);
+      border-radius:6px;
+      padding:28px 32px 25px;
+      margin-top:26px;
+      background:white;
+    }
+    .spotify-case .figure-heading { display:flex; justify-content:space-between; align-items: baseline; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+    .spotify-case .figure-heading h3 { margin:0; }
+    .spotify-case .figure-heading span { font-size:12px; color:var(--sc-muted); }
+    .spotify-case .bar-list { list-style:none; padding:0; margin:0; display:grid; gap:22px; }
+    .spotify-case .bar-row { display:grid; grid-template-columns:minmax(190px,1fr) minmax(170px,1.35fr) 110px; align-items:center; gap:23px; }
+    .spotify-case .bar-label { color:var(--sc-ink); font-size:.95rem; font-weight: 500; line-height:1.3; }
+    .spotify-case .bar-track { display:grid; grid-template-columns: repeat(4,1fr); gap:4px; height:18px; }
+    .spotify-case .bar-track i { display:block; background:#e4eae5; }
+    .spotify-case .bar-track i:first-child { border-radius:3px 0 0 3px; }
+    .spotify-case .bar-track i:last-child { border-radius:0 3px 3px 0; }
+    .spotify-case .bar-track i.passed { background:var(--sc-green); }
+    .spotify-case .bar-row .bar-value { text-align:right; font-size:.95rem; color:var(--sc-ink); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .spotify-case figcaption { margin-top:24px; font-size:12px; color:var(--sc-muted); line-height:1.5; }
+    .spotify-case .legend { display:flex; flex-wrap:wrap; gap: 12px 19px; margin-top:20px; font-size:12px; color:var(--sc-muted); }
+    .spotify-case .legend span { display:flex; align-items:center; gap:7px; }
+    .spotify-case .legend i { width:11px; height:11px; border-radius:2px; background:#e4eae5; }
+    .spotify-case .legend i.passed { background:var(--sc-green); }
+
+    .spotify-case .findings {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap: 16px;
+      margin-top:26px;
+    }
+    .spotify-case .finding {
+      background:var(--sc-wash);
+      padding: 25px 26px 26px;
+      border:1px solid var(--sc-rule);
+      border-radius: 5px;
+    }
+    .spotify-case .finding p { font-size:.96rem; line-height:1.6; }
+    .spotify-case .quote {
+      margin: 30px 0 0;
+      border-left:3px solid var(--sc-green);
+      padding:12px 0 12px 25px;
+    }
+    .spotify-case .quote p { color:var(--sc-ink); font-size:1.33rem; letter-spacing:-.025em; line-height:1.4; }
+    .spotify-case .quote cite { display:block; color:var(--sc-muted); font-size:12px; font-style:normal; margin-top:10px; }
+    .spotify-case .interpretation { margin-top:25px; max-width:770px; }
+
+    .spotify-case .recommendations { margin-top:26px; border-top:1px solid var(--sc-rule); }
+    .spotify-case .recommendation {
+      display:grid;
+      grid-template-columns:100px minmax(180px, .85fr) minmax(220px, 1.15fr);
+      gap:22px;
+      align-items:start;
+      padding:20px 0;
+      border-bottom:1px solid var(--sc-rule);
+    }
+    .spotify-case .priority { display:inline-block; width:max-content; font-size:12px; font-weight:700; padding:3px 10px; border-radius:4px; line-height:1.6; }
+    .spotify-case .priority.high { color:var(--sc-red); background:#fbeeea; }
+    .spotify-case .priority.medium { color:var(--sc-amber); background:#fff4dd; }
+    .spotify-case .priority.low { color:#525d57; background:#ecf0ec; }
+    .spotify-case .recommendation h3 { font-size:1.04rem; margin:3px 0 0; }
+    .spotify-case .recommendation p { font-size:.93rem; line-height:1.55; }
+
+    .spotify-case .conclusion {
+      background:var(--sc-wash);
+      border-radius:5px;
+      border:1px solid var(--sc-rule);
+      padding: 32px 36px;
+    }
+    .spotify-case .conclusion h2 { margin-bottom:15px; font-size:2rem; }
+    .spotify-case .conclusion p { max-width:860px; }
+    .spotify-case .conclusion .limitation { font-size:.9rem; margin-top:20px; padding-top:18px; border-top:1px solid var(--sc-rule); }
+
+    .site-footer {
+      border-top:1px solid var(--sc-rule);
+      max-width:1120px;
+      margin:0 auto;
+      padding: 25px 40px 38px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:15px;
+      font-size:12px;
+      color:var(--sc-muted);
+    }
+    .site-footer a { text-decoration:none; }
+    .site-footer a:hover { text-decoration:underline; }
+    @media (max-width: 800px) {
+      .site-masthead { padding:24px; }
+      .spotify-case { padding: 30px 24px 55px; }
+      .spotify-case .hero { grid-template-columns:1fr; gap:26px; margin-bottom:42px; }
+      .spotify-case .hero-visual { min-height: 285px; }
+      .spotify-case .stats { margin-bottom:50px; }
+      .spotify-case .section { margin-bottom:50px; }
+      .spotify-case .two-col { grid-template-columns:1fr; gap:22px; }
+      .site-footer { padding:24px; }
+    }
+    @media (max-width: 560px) {
+      .site-masthead { padding:18px 18px; }
+      .site-masthead .wordmark strong { font-size:11px; letter-spacing:.07em; }
+      .site-masthead .wordmark span { font-size:11px; }
+      .site-masthead .portfolio-link { font-size:10px; }
+      .spotify-case { padding:24px 18px 45px; }
+      .spotify-case .back { margin-bottom:23px; }
+      .spotify-case .meta { font-size:10px; gap:6px 12px; margin-bottom:14px; }
+      .spotify-case .hero-visual { padding:25px; min-height: 265px; }
+      .spotify-case .hero .subtitle { margin-top:17px; }
+      .spotify-case .stat { padding:18px 10px; }
+      .spotify-case .stat strong { font-size:1.8rem; }
+      .spotify-case .stat span { font-size:11px; line-height:1.4; }
+      .spotify-case .methods, .spotify-case .findings { grid-template-columns:1fr; }
+      .spotify-case .finding { padding:20px; }
+      .spotify-case .study-chart { padding:21px 17px; }
+      .spotify-case .bar-list { gap:21px; }
+      .spotify-case .bar-row { grid-template-columns:1fr 100px; gap:8px 12px; }
+      .spotify-case .bar-label { grid-column:1; grid-row:1; font-size:.89rem; }
+      .spotify-case .bar-value { grid-column:2; grid-row:1; }
+      .spotify-case .bar-track { grid-column:1 / -1; grid-row:2; height:14px; }
+      .spotify-case .recommendation { grid-template-columns: 75px 1fr; gap:9px 13px; padding:18px 0; }
+      .spotify-case .recommendation h3 { grid-column:2; }
+      .spotify-case .recommendation p { grid-column:2; }
+      .spotify-case .conclusion { padding:24px 20px; }
+      .spotify-case .quote { padding-left:17px; }
+      .site-footer { padding:20px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- Optional standalone masthead: replace with your site's shared header. -->
+  <header class="site-masthead">
+    <a class="wordmark" href="https://lauradowellballesta.com/">
+      <strong>LAURA DOWELL BALLESTA</strong>
+      <span>Creative Technologist</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="portfolio-link" href="https://lauradowellballesta.com/">PORTFOLIO</a>
+    </nav>
+  </header>
+
+  <!-- The project article can also be copied into your existing page template. -->
+  <main class="spotify-case">
+    <a class="back" href="https://lauradowellballesta.com/"><span aria-hidden="true">←</span> Back to portfolio</a>
+
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-intro">
+        <div class="meta"><span>UX research</span><span>Usability testing</span><span>2025</span></div>
+        <h1 id="project-title">Spotify<br>Usability<br>Evaluation</h1>
+        <p class="subtitle">Exploring how users navigate Spotify Free, and why music discovery can be more difficult than expected.</p>
+        <p class="context">Independent academic project · Master's in UX/UI Design</p>
+      </div>
+      <figure class="hero-visual" aria-label="Only one of eight task attempts succeeded across the two music discovery tasks">
+        <div>
+          <span class="visual-label">Music discovery tasks</span>
+          <div class="stat-big"><strong>1/8</strong><span>successful attempts</span></div>
+        </div>
+        <p class="visual-explanation">Finding new music and exploring song recommendations were the most challenging tasks in the study.</p>
+        <div>
+          <div class="dots" aria-hidden="true">
+            <span class="success"></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="visual-note">Two discovery-related tasks, attempted by four participants.</div>
+        </div>
+      </figure>
+    </section>
+
+    <div class="stats" aria-label="Study overview">
+      <div class="stat"><strong>4</strong><span>Participants</span></div>
+      <div class="stat"><strong>5</strong><span>Usability tasks</span></div>
+      <div class="stat"><strong>20</strong><span>Task attempts</span></div>
+    </div>
+
+    <section class="section" aria-labelledby="overview">
+      <h2 id="overview">Project overview</h2>
+      <div class="two-col">
+        <p>As part of my Master's in UX/UI Design, I conducted a usability evaluation of Spotify's free mobile application to understand how users with different levels of technological proficiency interact with its features and information architecture.</p>
+        <p>The objective was to identify usability barriers, evaluate user satisfaction and propose improvements grounded in both qualitative and quantitative research. The study focused on everyday interactions, from creating playlists to discovering new music.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="methodology">
+      <h2 id="methodology">Research methodology</h2>
+      <p class="section-intro">I designed and conducted moderated, in-person usability tests with four participants of different ages, with varying levels of technological proficiency and previous experience using Spotify.</p>
+
+      <div class="methods">
+        <article class="method">
+          <h3>Scenario-based task design</h3>
+          <p>Designed five realistic, everyday tasks to evaluate Spotify's navigation and core features.</p>
+        </article>
+        <article class="method">
+          <h3>Pre-test and post-test questionnaires</h3>
+          <p>Gathered information about participants' experience and expectations, followed by their perceptions of the application's usability.</p>
+        </article>
+        <article class="method">
+          <h3>Moderated usability testing</h3>
+          <p>Conducted and recorded in-person sessions, measuring task completion times and success rates.</p>
+        </article>
+        <article class="method">
+          <h3>Qualitative analysis</h3>
+          <p>Analysed observed behaviours, verbal feedback and navigation difficulties to identify usability issues.</p>
+        </article>
+        <article class="method">
+          <h3>Quantitative analysis</h3>
+          <p>Compared task outcomes across participants and analysed questionnaire responses.</p>
+        </article>
+        <article class="method">
+          <h3>Prioritised recommendations</h3>
+          <p>Translated the findings into design recommendations based on their severity and impact on the user experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="results">
+      <h2 id="results">Usability testing results</h2>
+      <p class="section-intro">Participants were asked to complete five tasks representative of typical interactions with the application. While basic playlist functions and artist searches were generally successful, the music discovery tasks revealed significant usability barriers within this sample.</p>
+
+      <figure class="study-chart" aria-labelledby="chart-title" aria-describedby="chart-note">
+        <div class="figure-heading">
+          <h3 id="chart-title">Task completion rates</h3>
+          <span>Four participants per task</span>
+        </div>
+        <ul class="bar-list">
+          <li class="bar-row" aria-label="Creating a playlist: 3 of 4 participants, 75 per cent">
+            <span class="bar-label">Creating a playlist</span>
+            <span class="bar-track" aria-hidden="true"><i class="passed"></i><i class="passed"></i><i class="passed"></i><i></i></span>
+            <span class="bar-value">75% <small>(3/4)</small></span>
+          </li>
+          <li class="bar-row" aria-label="Adding songs to a playlist: 3 of 4 participants, 75 per cent">
+            <span class="bar-label">Adding songs to a playlist</span>
+            <span class="bar-track" aria-hidden="true"><i class="passed"></i><i class="passed"></i><i class="passed"></i><i></i></span>
+            <span class="bar-value">75% <small>(3/4)</small></span>
+          </li>
+          <li class="bar-row" aria-label="Exploring an artist's discography: 4 of 4 participants, 100 per cent">
+            <span class="bar-label">Exploring an artist's discography</span>
+            <span class="bar-track" aria-hidden="true"><i class="passed"></i><i class="passed"></i><i class="passed"></i><i class="passed"></i></span>
+            <span class="bar-value">100% <small>(4/4)</small></span>
+          </li>
+          <li class="bar-row" aria-label="Finding the Discover section: 1 of 4 participants, 25 per cent">
+            <span class="bar-label">Finding the Discover section</span>
+            <span class="bar-track" aria-hidden="true"><i class="passed"></i><i></i><i></i><i></i></span>
+            <span class="bar-value">25% <small>(1/4)</small></span>
+          </li>
+          <li class="bar-row" aria-label="Exploring song recommendations: 0 of 4 participants, 0 per cent">
+            <span class="bar-label">Exploring song recommendations</span>
+            <span class="bar-track" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="bar-value">0% <small>(0/4)</small></span>
+          </li>
+        </ul>
+        <div class="legend" aria-hidden="true">
+          <span><i class="passed"></i> Successful</span>
+          <span><i></i> Not successful</span>
+        </div>
+        <figcaption id="chart-note">Each segment represents one participant. Success is as recorded in the original usability study, including its task time limits.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="findings">
+      <h2 id="findings">Key findings</h2>
+      <p class="section-intro">The research revealed a discrepancy between users' expectations and Spotify's information architecture, particularly when exploring new music.</p>
+      <div class="findings">
+        <article class="finding">
+          <h3>Discoverability</h3>
+          <p>Participants struggled to locate the Discover section, which was hidden at the end of a list of music genres.</p>
+        </article>
+        <article class="finding">
+          <h3>Mental models</h3>
+          <p>Users expected song recommendations to include similar music by other artists, rather than predominantly songs from the same artist.</p>
+        </article>
+        <article class="finding">
+          <h3>Interface consistency</h3>
+          <p>Differences between music and podcast playback interfaces caused confusion when copyrighted songs appeared in podcast format.</p>
+        </article>
+        <article class="finding">
+          <h3>Learnability</h3>
+          <p>Some participants had difficulty creating or naming playlists, despite having previous experience with the application.</p>
+        </article>
+      </div>
+
+      <blockquote class="quote">
+        <p>“I can't find it; I don't know where it is.”</p>
+        <cite>Participant feedback during the song recommendation task (translated from Spanish)</cite>
+      </blockquote>
+
+      <p class="interpretation">Interestingly, technological proficiency did not always translate into better task performance. Familiarity with individual Spotify features appeared to influence how successfully participants navigated the application.</p>
+    </section>
+
+    <section class="section" aria-labelledby="recommendations">
+      <h2 id="recommendations">Design recommendations</h2>
+      <p class="section-intro">Based on the research findings, I developed a series of proposed improvements, prioritised according to their impact on the user experience.</p>
+
+      <div class="recommendations">
+        <article class="recommendation">
+          <span class="priority high">High</span>
+          <h3>Make Discover easier to find</h3>
+          <p>Introduce a more visible entry point to music discovery, with a clearer label such as “Explore new music”.</p>
+        </article>
+        <article class="recommendation">
+          <span class="priority high">High</span>
+          <h3>Improve song recommendations</h3>
+          <p>Offer similar music by different artists, better aligning recommendations with users' expectations.</p>
+        </article>
+        <article class="recommendation">
+          <span class="priority high">High</span>
+          <h3>Differentiate content types</h3>
+          <p>Make original recordings, covers, live versions and podcasts easier to distinguish, while improving playback interface consistency.</p>
+        </article>
+        <article class="recommendation">
+          <span class="priority medium">Medium</span>
+          <h3>Simplify playlist creation</h3>
+          <p>Consider an optional confirmation step that allows users to personalise the playlist name and confirm their choice.</p>
+        </article>
+        <article class="recommendation">
+          <span class="priority low">Low</span>
+          <h3>Introduce contextual guidance</h3>
+          <p>Provide brief, task-specific assistance for users creating playlists, adding music or exploring new songs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section conclusion" aria-labelledby="conclusion">
+      <h2 id="conclusion">Conclusion</h2>
+      <p>This project allowed me to apply mixed-methods UX research to an established digital product, combining behavioural observations, participant feedback and quantitative performance metrics to identify usability barriers and develop evidence-informed design recommendations.</p>
+      <p class="limitation">This independent academic study involved four participants, so its findings are exploratory rather than representative of all Spotify users. The recommendations are proposed improvements and were not implemented or validated as part of this project.</p>
+    </section>
+
+    <!-- If you make a public-facing PDF, remove personal data and signed consent
+         forms from the original report before linking to it here. -->
+  </main>
+
+  <!-- Optional standalone footer. Replace with your portfolio's shared footer. -->
+  <footer class="site-footer">
+    <span>© 2025 Laura Dowell Ballesta.</span>
+    <a href="https://lauradowellballesta.com/">Portfolio</a>
+  </footer>
+</body>
+</html>
