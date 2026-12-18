@@ -31,18 +31,18 @@ body {
 }
 
 /* Navbar container */
-.navbar {
+/*  .navbar {
   display: flex;
   justify-content: space-between;
-  align-items: center; /* Ensures vertical alignment of items */
-  padding: 15px 40px; /* Adds space to the right */
-  background-color: white; /* White navbar */
-  position: sticky; /* Makes the navbar sticky */
-  top: 0; /* Sticks the navbar to the top */
-  z-index: 1000; /* Ensures it stays above other content */
-  border-bottom: 2px solid #f4f4f4; /* Optional border to separate navbar */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Light shadow to give some depth */
-}
+  align-items: center; /* Ensures vertical alignment of items *//*
+  padding: 15px 40px; /* Adds space to the right *//*
+  background-color: white; /* White navbar *//*
+  position: sticky; /* Makes the navbar sticky *//*
+  top: 0; /* Sticks the navbar to the top *//*
+  z-index: 1000; /* Ensures it stays above other content *//*
+  border-bottom: 2px solid #f4f4f4; /* Optional border to separate navbar *//*
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Light shadow to give some depth *//*
+} */ 
 
 /* Website name styles */
 .navbar .website-name a {
